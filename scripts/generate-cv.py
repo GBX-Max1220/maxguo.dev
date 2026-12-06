@@ -49,7 +49,7 @@ def work(w):
 def footer(c,doc):
  c.setStrokeColor(colors.HexColor('#d9dfe2'));c.line(42,36,A4[0]-42,36)
  c.setFont('CVSans',8);c.setFillColor(muted)
- c.drawString(42,24,'Baixin (Max) Guo | Research CV | November 2026')
+ c.drawString(42,24,'Baixin (Max) Guo | Research CV | December 2026')
  c.drawRightString(A4[0]-42,24,str(doc.page))
 story=[]
 story.extend([para('BAIXIN (MAX) GUO','name'),para('Machine Learning | Feedback and Adaptation | Research Methods','subtitle')])
@@ -75,7 +75,9 @@ story.append(para('Changchun Humanities and Sciences College | 2022-2026','title
 story.append(para("Bachelor's degree in Applied Psychology"))
 section('SELECTED RESEARCH ENGINEERING')
 for item in p['engineeringContributions']:
- story.append(para(item['title'] + ' — ' + item['status'], 'title'))
+ title = escape(clean(item['title'] + ' — ' + item['status']))
+ url = escape(item['url'], {'"':'&quot;'})
+ story.append(Paragraph('<link href="'+url+'" color="#17665c">'+title+'</link>', styles['title']))
  story.append(para(item['summary'], 'body'))
 story.append(para('AIMS / torch_measure — proposed a missing-response fix for item-fit statistics, with regression tests. Separate exploratory WILD work uses artificial masks on fixed panels; the natural missingness mechanism is not established.'))
 section('METHODS & TECHNICAL SKILLS')
