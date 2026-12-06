@@ -24,7 +24,7 @@ export interface Props {
 
 const { title, description, ogImage, ogType, hideNav, lang = 'en', noindex = false, alternates = [] } = Astro.props;
 const defaultDesc = SITE.description;
-const absTitle = `${title} — Baixin Guo`;
+const absTitle = title === 'Home' ? 'Baixin Guo (Max) — Machine Learning & Feedback' : `${title} — Baixin Guo`;
 const absDesc = description || defaultDesc;
 const ogImageUrl = siteUrl(ogImage || '/og-default.svg');
 ---

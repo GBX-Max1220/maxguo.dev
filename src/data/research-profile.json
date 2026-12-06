@@ -1,10 +1,10 @@
 {
   "updated": "2026-11-04",
-  "headline": "Reliable adaptation from imperfect, endogenous feedback.",
+  "headline": "Learning and decision-making from imperfect feedback.",
   "question": "How can imperfect human, evaluator, and environment feedback become learning signals that let AI agents adapt without becoming less reliable?",
   "profile": "I am Baixin Guo (Max), an independent researcher with a background in Applied Psychology. I study what feedback actually measures, how persistent state and rules are enforced across different paths, and whether adaptation on seen signals transfers to unseen situations. I design evaluations, inspect failure attribution, and build reproducible research tools.",
   "openness": "I’m open to research collaborations and RA opportunities, and I plan to apply to PhD programs in computer science, machine learning, and human-centered AI for Fall 2027.",
-  "interests": "Human and evaluator feedback; preference learning; human-agent collaboration; reliable adaptation; reproducible AI evaluation.",
+  "interests": "Preference learning; human and evaluator feedback; online learning and contextual bandits; reinforcement learning; reliable adaptation; reproducible AI evaluation.",
   "selectedResearch": [
     {
       "id": "boundary",
