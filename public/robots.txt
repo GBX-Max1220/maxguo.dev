@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://maxguo.dev/sitemap-index.xml
+Sitemap: https://gbx-max1220.github.io/maxguo.dev/sitemap-index.xml
