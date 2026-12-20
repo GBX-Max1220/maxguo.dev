@@ -65,6 +65,10 @@ if (!existsSync(indexPath)) {
     }
   }
 
+  const socialImage = '/og/research-identity.png';
+  if (!indexHtml.includes(`content="https://gbx-max1220.github.io${BASE}${socialImage}"`) || !existsSync(join(DIST, socialImage.slice(1)))) fail('homepage social preview missing or invalid');
+  if (!indexHtml.includes(`rel="canonical" href="https://gbx-max1220.github.io${BASE}/"`)) fail('homepage canonical must use the final slash URL');
+
   // 3. Stylesheets must be prefixed and resolvable.
   const cssHrefs = [...indexHtml.matchAll(/href="([^"]*\.css)"/g)].map((m) => m[1]);
   if (cssHrefs.length === 0) fail('homepage links no stylesheet');
