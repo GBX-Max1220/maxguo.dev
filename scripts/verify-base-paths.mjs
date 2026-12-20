@@ -53,10 +53,8 @@ if (!existsSync(indexPath)) {
 } else {
   const indexHtml = readFileSync(indexPath, 'utf-8');
   const expectedImages = [
-    '/images/home-hero.png',
     '/images/research/boundary-failure-attribution.svg',
     '/images/research/pmd-identity-controls.svg',
-    '/images/research/authority-cross-consumer.svg',
   ];
   for (const image of expectedImages) {
     if (!indexHtml.includes(`"${BASE}${image}"`)) {
@@ -66,6 +64,10 @@ if (!existsSync(indexPath)) {
       fail(`asset absent from dist (would 404): ${image}`);
     }
   }
+
+  const socialImage = '/og/research-identity.png';
+  if (!indexHtml.includes(`content="https://gbx-max1220.github.io${BASE}${socialImage}"`) || !existsSync(join(DIST, socialImage.slice(1)))) fail('homepage social preview missing or invalid');
+  if (!indexHtml.includes(`rel="canonical" href="https://gbx-max1220.github.io${BASE}/"`)) fail('homepage canonical must use the final slash URL');
 
   // 3. Stylesheets must be prefixed and resolvable.
   const cssHrefs = [...indexHtml.matchAll(/href="([^"]*\.css)"/g)].map((m) => m[1]);

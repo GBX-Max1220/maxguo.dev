@@ -3,26 +3,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import profile from '../data/research-profile.json';
 import SelectedResearch from '../components/SelectedResearch.astro';
 import EngineeringList from '../components/EngineeringList.astro';
-import ActivityLog from '../components/ActivityLog.astro';
+
 import Collaboration from '../components/Collaboration.astro';
 import '../styles/contribution-editorial.css';
 ---
 
-<BaseLayout title="Home" description="Baixin Guo (Max) — research on reliable adaptation from imperfect human, evaluator, and environment feedback." ogImage="/og/home.png" hideTopBar>
+<BaseLayout title="Home" description="Baixin Guo (Max) — research on reliable adaptation from imperfect human, evaluator, and environment feedback." ogImage="/og/research-identity.png" >
 
 <div class="container-shell">
   <!-- Hero: identity + research question -->
   <section id="intro" class="hero-section" aria-labelledby="hero-name">
     <div class="hero-text">
-      <p class="hero-kicker">Human-centered AI · Feedback · Reliable agents</p>
+      <p class="hero-kicker">Machine learning · Feedback · Decision-making</p>
       <p id="hero-name" class="hero-name">Baixin Guo <span class="hero-max">(Max)</span></p>
       <p class="hero-name-cn" lang="zh-Hans">郭佰鑫</p>
-      <p class="hero-pronunciation"><span>Pronounced</span> “bye-shin gwo” <details><summary>Mandarin pronunciation</summary><span lang="zh-Latn-pinyin">Bǎixīn Guō</span> · <span lang="zh-Latn-fonipa">[paɪ̯˨˩˦ ɕin˥ ku̯ɔ˥]</span></details></p>
+      <div class="hero-pronunciation"><span>Pronounced</span> “bye-shin gwo” <details><summary>Mandarin pronunciation</summary><span lang="zh-Latn-pinyin">Bǎixīn Guō</span> · <span lang="zh-Latn-fonipa">[paɪ̯˨˩˦ ɕin˥ ku̯ɔ˥]</span></details></div>
       <p class="hero-handle">Independent researcher</p>
       <nav class="hero-links" aria-label="Contact and profiles">
         <a href="mailto:gbx1220max@gmail.com" aria-label="Email Baixin Guo"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 3.5h12v9H2zM2.5 4l5.5 4.5L13.5 4" /></svg>Email</a>
         <a href="https://github.com/GBX-Max1220" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 0 0-2.05 12.67c.33.06.45-.14.45-.32v-1.2c-1.83.4-2.22-.78-2.22-.78-.3-.76-.73-.96-.73-.96-.6-.41.05-.4.05-.4.66.05 1.01.68 1.01.68.59 1.01 1.54.72 1.91.55.06-.43.23-.72.42-.89-1.46-.17-3-.73-3-3.24 0-.72.26-1.3.68-1.76-.07-.17-.3-.84.07-1.74 0 0 .55-.18 1.79.67A6.2 6.2 0 0 1 8 4.56c.56 0 1.12.08 1.64.22 1.24-.85 1.79-.67 1.79-.67.37.9.14 1.57.07 1.74.42.46.68 1.04.68 1.76 0 2.52-1.54 3.07-3.01 3.23.24.21.45.61.45 1.23v1.78c0 .18.12.39.46.32A6.5 6.5 0 0 0 8 1.5Z" /></svg>GitHub</a>
         <a href="https://www.linkedin.com/in/baixin-guo-681113285/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 5.5v7M3 3.2v.1M6.5 12.5v-4a2 2 0 0 1 4 0v4M6.5 7v5.5M2 2h12v12H2z" /></svg>LinkedIn</a>
+        <a href="https://orcid.org/0009-0008-3661-9530" target="_blank" rel="noopener">ORCID</a>
         <a href="/cv/"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4zM9 1.5v3h3M6 8h4M6 10.5h4" /></svg>CV</a>
       </nav>
       <h1 class="hero-headline">{profile.headline}</h1>
@@ -30,18 +31,15 @@ import '../styles/contribution-editorial.css';
       <p class="hero-bio">{profile.profile}</p>
       <p class="hero-bio hero-openness">{profile.openness}</p>
       <p class="hero-bio"><a href="/about/#beyond-research" class="link-arrow">A little more about me →</a></p>
-      <div class="hero-methods-callout">
-        <span class="hero-methods-eyebrow">New interactive methods lab · Recommender systems</span>
-        <a class="hero-methods-link" href="/research/offline-policy-improvement/">
-          <span lang="zh-Hans">离线评价何时误导我们？</span>
-          <span class="hero-methods-en">When Offline Evaluation Misleads <span aria-hidden="true">↗</span></span>
-        </a>
-      </div>
     </div>
 
-    <figure class="hero-figure" aria-label="Research agenda overview">
-      <img src="/images/home-hero.png" alt="Conceptual overview of feedback, state, and evaluation in human-AI systems" width="1200" height="500" loading="eager" />
-    </figure>
+    <aside class="hero-agenda" aria-label="Research agenda">
+      <h2>Research agenda</h2>
+      <ol>
+        {profile.researchThreads.map((thread, i) => <li><span class="hero-thread-number">0{i + 1}</span><div><a href={thread.url}>{thread.title}</a><p>{thread.question}</p></div></li>)}
+      </ol>
+      <p><a href="/research/" class="link-arrow">Explore the research program →</a></p>
+    </aside>
   </section>
 
   <!-- Main content flow -->
@@ -67,40 +65,12 @@ import '../styles/contribution-editorial.css';
 
     <EngineeringList />
 
-    <!-- Public essays: standalone, evidence-led communication projects. -->
-    <section id="public-writing" aria-labelledby="public-writing-title" class="public-writing-section">
-      <div class="public-writing-header">
-        <span class="section-kicker">Social & technology · Public writing</span>
-        <h2 id="public-writing-title">Public writing / 公开写作</h2>
-      </div>
-      <a class="public-writing-feature" href="/critical-inquiry/" lang="zh-CN">
-        <span class="public-writing-tag">Critical Inquiry · 中国社会与信息权力 · 研究入口</span>
-        <strong class="public-writing-title">言说的边界</strong>
-        <span class="public-writing-subtitle">The Boundaries of the Sayable</span>
-        <span class="public-writing-desc">审查与沉默、宣传与解释权、历史记忆与数字权力。以可核验的证据研究公共言说如何被界定，以及谁拥有界定的权力。</span>
-        <span class="public-writing-link">进入独立批判性研究入口 →</span>
-      </a>
-
-      <a class="public-writing-feature" href="/non-answers/">
-        <span class="public-writing-tag">Interactive essay · 简体 / 繁體 / EN</span>
-        <strong class="public-writing-title" lang="zh-Hans">正确的废话</strong>
-        <span class="public-writing-subtitle">The Language of Non-Answers</span>
-        <span class="public-writing-desc" lang="zh-Hans">从18份政务、外交和媒体文本出发，追问政治语言说了什么、没有回答什么，以及证据真正支持什么。</span>
-        <span class="public-writing-link">Read the feature / 阅读专题 →</span>
-      </a>
+    <section class="mb-14" aria-labelledby="notes-heading">
+      <h2 id="notes-heading" class="mb-4">Research notes</h2>
+      <p class="text-sm mb-3"><a href="/blog/sparse-audit-tracking/" class="link-arrow">Sparse-audit tracking →</a></p>
+      <p class="text-sm mb-3"><a href="/blog/feedback-evaluation-research-log-november-2026/" class="link-arrow">Feedback and evaluation research log →</a></p>
+      <p class="text-sm"><a href="/research-notes/" class="link-arrow">All research notes →</a></p>
     </section>
-
-    <section id="latest" class="contribution-latest" aria-labelledby="latest-heading">
-      <div class="flex items-end justify-between mb-4">
-        <div>
-          <span class="section-kicker">Dated evidence</span>
-          <h2 id="latest-heading" class="mt-2">Recent activity</h2>
-        </div>
-        <a href="/contributions/" class="link-arrow">Full log →</a>
-      </div>
-      <ActivityLog />
-    </section>
-
     <Collaboration />
   </div>
 </div>
@@ -138,7 +108,7 @@ import '../styles/contribution-editorial.css';
 
   .hero-kicker {
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -157,14 +127,14 @@ import '../styles/contribution-editorial.css';
   .hero-max { font-family: var(--font-sans); font-size: .48em; font-weight: 500; color: var(--color-text-muted); }
   .hero-name-cn { margin: -.05rem 0 .25rem; font: 400 1rem/1.5 "Noto Name Subset", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif; letter-spacing: .08em; color: var(--color-text-dim); }
   .hero-pronunciation { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; margin: 0 0 .65rem; color: var(--color-text-muted); font-size: .75rem; }
-  .hero-pronunciation > span:first-child { font-family: var(--font-mono); font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
+  .hero-pronunciation > span:first-child { font-family: var(--font-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
   .hero-pronunciation details { display: inline; }
   .hero-pronunciation summary { display: inline; cursor: pointer; color: var(--color-brand); }
   .hero-pronunciation details span { margin-left: .4rem; }
 
   .hero-handle {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.8125rem;
     color: var(--color-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -199,7 +169,7 @@ import '../styles/contribution-editorial.css';
     flex-wrap: wrap;
     gap: 0.4rem 1rem;
     margin: 0 0 1.5rem;
-    font: 600 .72rem/1.5 var(--font-mono);
+    font: 600 .8125rem/1.5 var(--font-mono);
   }
   .hero-links a { color: var(--color-brand); text-decoration: none; border-bottom: 1px solid var(--color-rule); }
   .hero-links a { display: inline-flex; align-items: center; gap: .3rem; }
@@ -239,6 +209,13 @@ import '../styles/contribution-editorial.css';
   .hero-methods-link:focus-visible { text-decoration: underline; }
   .hero-methods-en { font-size: 0.8rem; color: var(--color-text-dim); }
 
+  .hero-agenda { padding: 1.25rem 1.5rem; border: 1px solid var(--color-rule); border-radius: var(--radius-lg); background: var(--color-surface); }
+  .hero-agenda h2 { margin: 0 0 1rem; font-size: 1.45rem; }
+  .hero-agenda ol { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .hero-agenda li { display: flex; align-items: baseline; gap: .8rem; border-top: 1px solid var(--color-rule-light); padding: .85rem 0; }
+  .hero-thread-number { font: 600 .8rem var(--font-mono); color: var(--color-primary); }
+  .hero-agenda li a { font-weight: 600; color: var(--color-brand); }
+  .hero-agenda li p { font-size: .875rem; color: var(--color-text-dim); margin: .25rem 0 0; }
   .hero-figure {
     margin: 0;
   }

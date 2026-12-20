@@ -27,7 +27,7 @@ for(const source of [zh,en]){
 assert.match(zh,/已发布 \/ PUBLISHED/);
 assert.match(zh,/RESEARCH IN PROGRESS/);
 assert.match(en,/RESEARCH IN PROGRESS/);
-assert.match(text('src/pages/index.astro'),/critical-inquiry\//);
+assert.match(text('src/pages/about/index.astro'),/critical-inquiry\//);
 assert.match(text('src/pages/research.astro'),/critical-inquiry\//);
 assert.match(text('src/components/Footer.astro'),/critical-inquiry\//);
 
@@ -47,7 +47,7 @@ if(fs.existsSync(dist)){
  }
  assert.ok(!fs.existsSync(path.join(dist,'critical-inquiry','cases')),
   'unreviewed cases must not be published by build');
- for(const p of ['index.html','research/index.html']){
+ for(const p of ['index.html','about/index.html','research/index.html']){
    const page=fs.readFileSync(path.join(dist,p),'utf8');
    assert.ok(page.includes('/maxguo.dev/critical-inquiry/'),'public entry link missing base prefix in '+p);
  }

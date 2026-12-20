@@ -204,6 +204,8 @@ try {
         if (overflow) {
           const sw = await page.evaluate(() => document.documentElement.scrollWidth);
           const iw = await page.evaluate(() => window.innerWidth);
+          const offenders = await page.evaluate(() => [...document.querySelectorAll('main *')].map(element => ({ tag: element.tagName, cls: element.getAttribute('class'), right: Math.round(element.getBoundingClientRect().right), width: element.scrollWidth, client: element.clientWidth })).filter(element => element.right > innerWidth + 1 || (element.client > 0 && element.width > element.client + 1 && element.right + element.width - element.client > innerWidth + 1)).slice(0, 12));
+          console.error(`  overflow elements: ${JSON.stringify(offenders)}`);
           results.push(['FAIL', `${BASE}${route} @ ${vp.label}: scrollWidth=${sw} > innerWidth=${iw}`]);
           exitCode = 1;
         } else {

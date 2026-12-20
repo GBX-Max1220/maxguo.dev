@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import profile from '../../data/research-profile.json';
 ---
-<BaseLayout title="About" description="About Baixin Guo — independent researcher in human-centered AI, feedback, and evaluation" ogImage="/og/about.png">
+<BaseLayout title="About" description="Independent research on machine learning, preference learning, and decisions from imperfect feedback.">
   <div class="container-content py-16">
     <div class="max-w-2xl">
 
@@ -14,7 +14,7 @@ import profile from '../../data/research-profile.json';
       <h2 class="text-[1.5rem] mb-5">Research question</h2>
       <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-5">{profile.question}</p>
       <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-5">My psychology background makes me attentive to what a behavioral measure represents. My systems work makes that question concrete: inspect collection mechanisms, test alternative representations, and separate an evaluator's judgment from evidence about an agent's behavior.</p>
-      <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-5">Current collaborations focus on implicit human feedback and memory-agent evaluation. PMD tests whether known-user preference adaptation helps on unseen prompts. Evaluation Runtime makes failures and reporting assumptions inspectable; CheckMyCoach asks how interventions preserve information and affect human decisions.</p>
+      <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-5">My collaborations have examined implicit human feedback and memory-agent evaluation. PMD tests whether known-user preference adaptation helps on unseen prompts. Evaluation Runtime makes failures and reporting assumptions inspectable; CheckMyCoach asks how interventions preserve information and affect human decisions.</p>
       <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-10">I use AI coding tools in research engineering and review specifications, outputs, and evidence boundaries. Software conformance, held-out prediction, and human outcomes answer different questions. <a href="/research/" class="link-arrow">Read the contributions and limits →</a></p>
       <!-- Background -->
       <h2 class="text-[1.5rem] mb-6">Background</h2>
@@ -30,13 +30,13 @@ import profile from '../../data/research-profile.json';
           <span class="w-6 h-6 rounded-full bg-[var(--color-primary-subtle)] flex items-center justify-center text-[var(--color-primary)] font-mono text-[0.5rem] font-bold mt-0.5">I</span>
           <div>
             <strong class="text-[var(--color-ink)]">Independent research</strong>
-            <span class="text-sm text-[var(--color-text-dim)]">(2025–present) — Feedback representation, preference modeling, AI evaluation, and human-centered verification.</span>
+            <span class="text-sm text-[var(--color-text-dim)]">(2025–present) — Feedback representation, preference modeling, learning from logged data, and evaluation.</span>
           </div>
         </div>
         <div class="flex items-start gap-3">
           <span class="w-6 h-6 rounded-full bg-[var(--color-gold-subtle)] flex items-center justify-center text-[var(--color-gold)] font-mono text-[0.5rem] font-bold mt-0.5">F</span>
           <div>
-            <strong class="text-[var(--color-ink)]">Domain expertise</strong>
+            <strong class="text-[var(--color-ink)]">Background interest</strong>
             <span class="text-sm text-[var(--color-text-dim)]">— Fitness and sports science (ACSM/NSCA/AHA guidelines), used as the testbed for calibration research due to its accessible safety-critical characteristics.</span>
           </div>
         </div>
@@ -49,7 +49,7 @@ import profile from '../../data/research-profile.json';
           {profile.openness}
         </p>
         <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-3">
-          I can contribute to projects in human-centered AI, feedback learning, and agent evaluation.
+          I can contribute controlled experiments, preference modeling, evaluation diagnostics, and research engineering to projects on feedback-driven learning.
         </p>
         <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
           <a href="/cv/" class="link-arrow">View CV →</a>
@@ -71,7 +71,7 @@ import profile from '../../data/research-profile.json';
             <strong>On the sidelines.</strong> I'm a big fan of Giannis Antetokounmpo and Kylian Mbappé. Seeing an NBA game in person is on my list.
           </p>
           <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-4">
-            <strong>Questions beyond AI.</strong> I like reading and thinking about psychology, social issues, and how technology shapes public discussion. Some of that curiosity finds its way into my <a href="/critical-inquiry/" class="link-arrow">public writing →</a>
+            <strong>Questions beyond AI.</strong> I like reading and thinking about psychology, social issues, and how technology shapes public discussion. Some of that curiosity finds its way into my <a href="/critical-inquiry/" class="link-arrow">public writing →</a>, <a href="/non-answers/" class="link-arrow">The Language of Non-Answers →</a>, and <a href="/research/china-time-use-2024/" class="link-arrow">computational social science →</a>.
           </p>
           <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
             And in quieter moments, I enjoy a cup of tea and learning about training methods.
@@ -88,7 +88,8 @@ import profile from '../../data/research-profile.json';
         <span class="badge">Contextual Bandits</span>
         <span class="badge">Reinforcement Learning</span>
         <span class="badge">AI Evaluation</span>
-        <span class="badge">Human-AI Interaction</span>
+        <span class="badge">Abstraction &amp; Generalization</span>
+        <span class="badge">Statistical Learning</span>
         <span class="badge">Experimental Design</span>
         <span class="badge">Open Science</span>
       </div>

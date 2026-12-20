@@ -17,7 +17,7 @@ import '../../styles/contribution-editorial.css';
         <section><h2>Evaluation &amp; audits</h2><p>Checks of what benchmarks, agent systems, and reported results actually measure.</p></section>
         <section><h2>Technical review</h2><p>Public issue and discussion work clarifying behavior, interfaces, and evidence requirements.</p></section>
       </div>
-      <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-10">The timeline below preserves the sequence of work. Status describes the public artifact or upstream process; it does not by itself indicate research quality or impact. Dates use Asia/Shanghai (UTC+8), and each entry links to its source so its current state can be checked directly.</p>
+      <p class="text-sm text-[var(--color-text-dim)] leading-relaxed mb-10">The default view prioritizes merged and released work; All work opens the complete dated archive. Status describes the public artifact or upstream process; it does not by itself indicate research quality or impact. Dates use Asia/Shanghai (UTC+8), and each entry links to its source so its current state can be checked directly.</p>
       <section class="contribution-cases mb-10" aria-labelledby="cases-heading">
         <h2 id="cases-heading">Selected cases</h2>
         <p>Project background, my contribution, the result, and what the evidence does not establish.</p>
@@ -25,7 +25,8 @@ import '../../styles/contribution-editorial.css';
           {cases.map(item => <li><a href={`/contributions/cases/${item.slug}/`}>{item.title}</a><span>{item.project}</span></li>)}
         </ul>
       </section>
-      <nav class="contribution-filters" aria-label="Filter contributions by area">
+      <nav class="contribution-filters" aria-label="Filter contributions by evidence or area">
+        <button type="button" data-filter="established" aria-pressed="false">Merged &amp; released</button>
         <button type="button" data-filter="all" aria-pressed="true">All work</button>
         <button type="button" data-filter="research-artifacts" aria-pressed="false">Research artifacts</button>
         <button type="button" data-filter="open-source-engineering" aria-pressed="false">Open-source engineering</button>
@@ -75,7 +76,7 @@ import '../../styles/contribution-editorial.css';
     const filter = button.dataset.filter;
     let visible = 0;
     entries.forEach((entry) => {
-      const show = filter === 'all' || entry.dataset.category === filter;
+      const show = filter === 'all' || (filter === 'established' ? entry.dataset.maturity === 'established' : entry.dataset.category === filter);
       const listItem = entry.closest('li');
       if (listItem) listItem.hidden = !show;
       if (show) visible += 1;
@@ -86,4 +87,6 @@ import '../../styles/contribution-editorial.css';
     controls.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
     if (status) status.textContent = `${visible} contribution events shown`;
   }));
+  if (!location.hash) controls.find(button => button.dataset.filter === 'established')?.click();
+  window.addEventListener('hashchange', () => controls.find(button => button.dataset.filter === 'all')?.click());
 </script>

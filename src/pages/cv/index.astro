@@ -1,126 +1,36 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import profile from '../../data/research-profile.json';
+import cv from '../../data/cv.json';
 import { siteUrl } from '../../config/site.mjs';
-
-const pdfUrl = siteUrl('Baixin_Guo_CV.pdf');
+const sections = [
+  ['Education', [cv.education]],
+  ['Preprints & technical reports', cv.preprints],
+  ['Research experience', cv.experience],
+  ['Selected research projects', cv.projects],
+  ['Selected merged research engineering', cv.engineering],
+  ['Technical & research skills', cv.skills],
+];
 ---
-
-<BaseLayout
-  title="CV — Baixin (Max) Guo"
-  description="Baixin (Max) Guo — Human-Centered AI, AI Evaluation & Learning, and Reliable AI Agents"
->
-  <div class="container-content py-16">
-    <div class="max-w-3xl">
-      <div class="mb-10">
-        <span class="section-label mb-4">CV</span>
-        <div class="flex items-start justify-between gap-4 flex-wrap">
-          <div>
-            <h1 class="mb-2">Baixin (Max) Guo</h1>
-            <p class="text-base text-[var(--color-text-dim)] mb-3">
-              Machine Learning · Feedback and Adaptation · Research Methods
-            </p>
-          </div>
-          <a class="btn btn-sm" href={pdfUrl} target="_blank" rel="noopener noreferrer">Download PDF</a>
-        </div>
-        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-[var(--color-text-dim)]">
-          <a class="link" href="mailto:gbx1220max@gmail.com">gbx1220max@gmail.com</a>
-          <a class="link" href="https://github.com/GBX-Max1220" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span>China · Remote availability from Oct 2026</span>
-        </div>
-        <p class="text-xs text-[var(--color-text-muted)] mt-3">Web and PDF research CV · Updated December 2026</p>
-      </div>
-
-      <section class="mb-10">
-        <h2 class="text-[1.3rem] mb-4">Research Profile</h2>
-        <div class="card-static space-y-3">
-          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
-            {profile.profile}
-          </p>
-          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
-            <strong class="text-[var(--color-ink)]">Research interests:</strong> {profile.interests}
-          </p>
-          <p class="text-sm text-[var(--color-text-dim)] leading-relaxed">
-            <strong class="text-[var(--color-ink)]">Selected artifacts:</strong>
-            <a class="link" href="https://github.com/GBX-Max1220/preference-modeling-diagnostics">Preference Modeling Diagnostics</a> ·
-            <a class="link" href="https://github.com/GBX-Max1220/CheckMyCoach" target="_blank" rel="noopener noreferrer">CheckMyCoach</a>
-            ·
-            <a class="link" href="https://github.com/GBX-Max1220/evaluation-runtime" target="_blank" rel="noopener noreferrer">Evaluation Runtime</a>
-          </p>
-        </div>
+<BaseLayout title="CV — Baixin (Max) Guo" description={profile.headline}>
+  <div class="container-content py-14"><div class="max-w-3xl">
+    <h1 class="mb-2">{cv.name}</h1>
+    <p class="lead mb-3">{cv.subtitle}</p>
+    <nav class="flex flex-wrap gap-4 text-sm mb-4" aria-label="CV contact links">
+      <a href={`mailto:${cv.email}`}>Email</a><a href={cv.github}>GitHub</a><a href={cv.orcid}>ORCID</a><a href={siteUrl('Baixin_Guo_CV.pdf')} class="btn btn-sm">Download PDF</a>
+    </nav>
+    <p class="text-sm text-[var(--color-text-dim)] mb-8">Updated {cv.updated}</p>
+    {sections.map(([heading, entries], i) => <>
+      <section class="mb-8"><h2 class="mb-4 text-[1.3rem]">{heading}</h2>
+        <div class="space-y-4">{entries.map((work) => <article class="border-b border-[var(--color-rule)] pb-4">
+          <h3 class="font-sans text-base font-semibold">{'url' in work && work.url ? <a href={work.url}>{work.title}</a> : work.title}</h3>
+          {'date' in work && <p class="text-sm text-[var(--color-text-muted)]">{work.date}</p>}
+          {'context' in work && <p class="text-sm">{work.context}</p>}
+          {'status' in work && <p class="text-sm text-[var(--color-text-dim)]">{work.status}</p>}
+          {'bullets' in work && <ul class="list-disc pl-5 text-sm space-y-1">{work.bullets.map(item => <li>{item}</li>)}</ul>}
+        </article>)}</div>
       </section>
-
-      <section class="mb-10">
-        <h2 class="text-[1.3rem] mb-4">Selected Research &amp; Technical Experience</h2>
-        <div class="space-y-4">
-          {[...profile.collaborations, ...profile.projects, ...profile.additional.filter(work => work.id !== 'jev-tind')].map(work => <div class="card-static"><div class="flex items-start justify-between gap-4 flex-wrap mb-2"><div><h3 class="font-medium text-[var(--color-ink)]">{'url' in work ? <a class="link" href={work.url}>{work.title}</a> : work.title}</h3>{'context' in work && <p class="text-xs text-[var(--color-text-muted)]">{work.context}</p>}</div><span class="text-xs text-[var(--color-text-muted)]">{work.date}</span></div><p class="work-kind mb-2">{work.status}</p><ul class="text-sm text-[var(--color-text-dim)] space-y-1.5 list-disc pl-5">{work.bullets.map(item => <li>{item}</li>)}</ul></div>)}
-
-          <div class="card-static">
-            <div class="flex items-start justify-between gap-4 flex-wrap mb-2">
-              <div>
-                <h3 class="font-medium text-[var(--color-ink)]">Undergraduate Thesis — Evaluating Chinese LLMs on CBT-Bench</h3>
-              </div>
-              <span class="text-xs text-[var(--color-text-muted)]">2026</span>
-            </div>
-            <ul class="text-sm text-[var(--color-text-dim)] space-y-1.5 list-disc pl-5">
-              <li>Designed a fixed zero-shot evaluation across five Chinese LLM services on 442 structured CBT-Bench examples; implemented batch API execution with checkpointing and retry logic.</li>
-              <li>Reported exact match, partial-overlap, and sample-average F1 metrics while bounding claims to benchmark evidence rather than clinical or human-outcome validity.</li>
-            </ul>
-          </div>
-
-          <div class="card-static">
-            <div class="flex items-start justify-between gap-4 flex-wrap mb-2">
-              <div>
-                <h3 class="font-medium text-[var(--color-ink)]">Trojan Sports Research Lab, USC Marshall School of Business</h3>
-                <p class="text-xs text-[var(--color-text-muted)]">Research collaboration · Supervisor: Prof. Lorena Martin</p>
-              </div>
-              <span class="text-xs text-[var(--color-text-muted)]">Mar 2025 – Mar 2026</span>
-            </div>
-            <ul class="text-sm text-[var(--color-text-dim)] space-y-1.5 list-disc pl-5">
-              <li>Collected, cleaned, visualized, and analyzed multi-source baseball data for research on pitcher workload, pitch characteristics, and injury risk.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="mb-10">
-        <h2 class="text-[1.3rem] mb-4">Selected Research Engineering</h2>
-        <div class="space-y-4">
-          {profile.engineeringContributions.map(work => <div class="card-static"><h3 class="font-medium text-[var(--color-ink)]"><a class="link" href={work.url}>{work.title}</a></h3><p class="work-kind mb-2">{work.status}</p><p class="text-sm text-[var(--color-text-dim)]">{work.summary}</p></div>)}
-          <div class="card-static"><h3 class="font-medium text-[var(--color-ink)]"><a class="link" href="https://github.com/aims-foundations/torch_measure/pull/53">AI measurement: missing-response diagnostics</a></h3><p class="text-sm text-[var(--color-text-dim)]">Proposed a fix for masked missing values in item-fit statistics, with regression tests. Separate exploratory work studies sensitivity to artificial missingness on fixed WILD benchmark panels; it does not establish the natural missingness mechanism.</p></div>
-        </div>
-      </section>
-
-      <section class="mb-10">
-        <h2 class="text-[1.3rem] mb-4">Education</h2>
-        <div class="card-static">
-          <div class="flex items-start justify-between gap-4 flex-wrap">
-            <div>
-              <h3 class="font-medium text-[var(--color-ink)]">Changchun Humanities and Sciences College</h3>
-              <p class="text-sm text-[var(--color-text-dim)] mt-1">Bachelor’s degree in Applied Psychology</p>
-            </div>
-            <span class="text-xs text-[var(--color-text-muted)]">2022 – 2026</span>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <h2 class="text-[1.3rem] mb-4">Technical &amp; Research Skills</h2>
-        <div class="grid grid-cols-1 gap-3">
-          <div class="card-static">
-            <h3 class="font-mono text-[0.6rem] font-semibold text-[var(--color-primary)] uppercase tracking-wider mb-2">Programming / Engineering</h3>
-            <p class="text-sm text-[var(--color-text-dim)]">Python; JavaScript/TypeScript; SQL/SQLite; Git/GitHub; pytest; CLI tooling; structured data pipelines</p>
-          </div>
-          <div class="card-static">
-            <h3 class="font-mono text-[0.6rem] font-semibold text-[var(--color-gold)] uppercase tracking-wider mb-2">ML / AI</h3>
-            <p class="text-sm text-[var(--color-text-dim)]">LLM/API pipelines; LLM evaluation; agent prototyping; supervised ML workflows; contextual bandits (LinUCB)</p>
-          </div>
-          <div class="card-static">
-            <h3 class="font-mono text-[0.6rem] font-semibold text-[var(--color-secondary)] uppercase tracking-wider mb-2">Research / Measurement</h3>
-            <p class="text-sm text-[var(--color-text-dim)]">Experimental design; psychometrics; inter-rater reliability; behavioral study design; statistical analysis</p>
-          </div>
-        </div>
-      </section>
-    </div>
-  </div>
+      {i === 0 && <section class="mb-8"><h2 class="mb-4 text-[1.3rem]">Research profile</h2><p>{profile.profile}</p><p class="text-sm mt-3">Interests: {profile.interests}</p></section>}
+    </>)}
+  </div></div>
 </BaseLayout>

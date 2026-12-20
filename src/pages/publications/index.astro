@@ -7,7 +7,8 @@ import { projectHref, publicationStatusMeta } from '../../lib/publications';
 const publications = (await getCollection('publication')).sort((a, b) =>
   b.data.year - a.data.year || a.data.title.localeCompare(b.data.title)
 );
-const featured = publications.filter(({ data }) => data.featured);
+const priority = ['what-the-score-measured', 'preference-modeling-diagnostics', 'longmemeval-failure-attribution-framework'];
+const featured = publications.filter(({ data }) => data.featured).sort((a, b) => (priority.indexOf(a.id) < 0 ? 99 : priority.indexOf(a.id)) - (priority.indexOf(b.id) < 0 ? 99 : priority.indexOf(b.id)));
 const active = publications.filter(({ data }) => !data.featured && data.status !== 'archived');
 const archived = publications.filter(({ data }) => data.status === 'archived');
 
@@ -76,7 +77,7 @@ const venueLabel = (publication) => {
               <div>
                 <PublicationStatus status={data.status} class="text-[0.55rem] mb-2" />
                 {venue && <span class="font-mono text-[0.55rem] text-[var(--color-text-muted)] ml-2">{venue}</span>}
-                <p class="font-medium text-[var(--color-ink)] text-sm mt-1">{data.title}</p>
+                <p class="font-medium text-[var(--color-ink)] text-sm mt-1"><a href={`/publications/${id}/`}>{data.title}</a></p>
                 <p class="text-xs text-[var(--color-text-dim)]">{data.authors.join(', ')}. {data.year}.</p>
               </div>
               <div class="hidden sm:block text-right">
@@ -101,7 +102,7 @@ const venueLabel = (publication) => {
               <div>
                 <PublicationStatus status={data.status} class="text-[0.55rem] mb-2" />
                 {venue && <span class="font-mono text-[0.55rem] text-[var(--color-text-muted)] ml-2">{venue}</span>}
-                <p class="font-medium text-[var(--color-ink)] text-sm mt-1">{data.title}</p>
+                <p class="font-medium text-[var(--color-ink)] text-sm mt-1"><a href={`/publications/${id}/`}>{data.title}</a></p>
                 <p class="text-xs text-[var(--color-text-dim)]">{data.authors.join(', ')}. {data.year}.</p>
               </div>
               <div class="hidden sm:block text-right">

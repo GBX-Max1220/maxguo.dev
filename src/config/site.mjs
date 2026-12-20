@@ -3,7 +3,7 @@ export const SITE = Object.freeze({
   base: '/maxguo.dev',
   url: 'https://gbx-max1220.github.io/maxguo.dev',
   title: 'Baixin Guo',
-  description: 'Human-centered AI research on imperfect feedback, preference modeling, and reliable agents.',
+  description: 'Independent research on machine learning, preference learning, and decisions from imperfect feedback.',
 });
 
 export function siteUrl(path = '') {

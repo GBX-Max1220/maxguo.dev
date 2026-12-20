@@ -10,6 +10,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+    filter: (page) => !['/tools/pi-discovery/', '/research/building-trustworthy-ai/pi-discovery/', '/research/checkmycoach-demo/', '/research/checkmycoach-demo.html/', '/notes/', '/uses/'].includes(new URL(page).pathname.replace(SITE.base, '').replace(/\/?$/, '/')),
     customPages: [
       'https://gbx-max1220.github.io/maxguo.dev/research/china-time-use-2024/',
       'https://gbx-max1220.github.io/maxguo.dev/research/china-time-use-2024/report/',

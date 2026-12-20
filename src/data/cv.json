@@ -1,0 +1,151 @@
+{
+  "name": "Baixin (Max) Guo",
+  "subtitle": "Machine learning · Feedback · Decision-making",
+  "email": "gbx1220max@gmail.com",
+  "website": "https://gbx-max1220.github.io/maxguo.dev/",
+  "github": "https://github.com/GBX-Max1220",
+  "orcid": "https://orcid.org/0009-0008-3661-9530",
+  "updated": "December 2026",
+  "education": {
+    "title": "Changchun Humanities and Sciences College",
+    "date": "2022 – 2026",
+    "bullets": [
+      "Bachelor’s degree in Applied Psychology"
+    ]
+  },
+  "preprints": [
+    {
+      "title": "What the Score Measured: Failure Attribution in an Agent Memory Evaluation",
+      "date": "2026",
+      "status": "Co-authored preprint · not peer reviewed",
+      "url": "https://zenodo.org/records/22980060"
+    },
+    {
+      "title": "Failure Attribution and Evaluation Reliability Framework for LongMemEval",
+      "date": "2026",
+      "status": "Sole-authored methods report · not peer reviewed",
+      "url": "https://zenodo.org/records/23273896"
+    }
+  ],
+  "experience": [
+    {
+      "id": "longmemeval",
+      "title": "Memory-agent evaluation reliability",
+      "context": "Research collaboration with Dino Vitale, Boundary Labs",
+      "date": "Sep 2026 - Oct 2026",
+      "status": "Delivered evaluation framework · two public Zenodo deposits",
+      "summary": "For LongMemEval-based evaluation, I designed a framework that separates observed outcomes, available evidence, failure attribution, and judge confidence. Missing traces limit what a failed answer can tell us about the memory system.",
+      "bullets": [
+        "Delivered an observability map, failure-attribution framework, five diagnostic tests, and a judge-reliability protocol.",
+        "Distinguished independently inspected traces from collaborator-reported checks; limited attribution claims to the evidence actually available."
+      ]
+    },
+    {
+      "id": "implicit-feedback",
+      "title": "Implicit human feedback",
+      "context": "Research collaboration with Haw-Shiuan Chang, University of Arizona",
+      "date": "Sep 2026 - present",
+      "status": "Ongoing collaboration · no denoising or prediction gain shown yet",
+      "summary": "Before gaze and mouse logs can serve as implicit feedback, what does the collection mechanism actually let us infer about behavior?",
+      "bullets": [
+        "Audited missing and duplicate events, temporal alignment, and alternative representations for gaze and mouse feedback."
+      ]
+    },
+    {
+      "title": "Trojan Sports Research Lab, USC Marshall School of Business",
+      "date": "Mar 2025 – Mar 2026",
+      "status": "Research collaboration · Supervisor: Prof. Lorena Martin",
+      "bullets": [
+        "Collected, cleaned, visualized, and analyzed multi-source baseball data for research on pitcher workload, pitch characteristics, and injury risk."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "pmd",
+      "title": "Preference Modeling Diagnostics",
+      "date": "2026",
+      "status": "Released · frozen diagnostic study",
+      "summary": "Correct-user adaptation reduced equal-user NLL by 0.0118 nats per choice (95% user-bootstrap CI −0.0175 to −0.0062); 67/94 users improved. Wrong-user and shuffled-identity controls removed the advantage.",
+      "url": "https://github.com/GBX-Max1220/preference-modeling-diagnostics",
+      "bullets": [
+        "Designed prompt-disjoint evaluation and identity controls to distinguish stable individual preference signal from leakage.",
+        "Correct-user adaptation reduced equal-user NLL by 0.0118 nats per choice (95% user-bootstrap CI −0.0175 to −0.0062); 67/94 users improved. Wrong-user and shuffled-identity controls removed the advantage. Confirmatory and exploratory analyses were kept separate."
+      ]
+    },
+    {
+      "title": "Offline policy improvement — interactive methods lab",
+      "date": "2026",
+      "status": "Synthetic simulation",
+      "url": "/research/offline-policy-improvement/",
+      "bullets": [
+        "Demonstrates how sparse logging and incorrect propensities can affect offline estimates and policy selection."
+      ]
+    },
+    {
+      "id": "optifrontier",
+      "title": "OptiFrontier",
+      "date": "2026",
+      "status": "Bounded optimizer-architecture experiment",
+      "summary": "A prespecified trainability experiment on a GPT-style model, with source, configurations, logs, and a decision record packaged for reproduction. The conclusion is limited to the tested one-seed configuration.",
+      "bullets": [
+        "Ran a prespecified 6,000-step optimizer comparison on a 162M-parameter GPT-style model with a fixed architecture on an A100 GPU.",
+        "Documented a trainability gap within that one-seed configuration and packaged commands, logs, hashes, and a bounded decision record."
+      ]
+    },
+    {
+      "title": "Undergraduate thesis — Chinese LLMs on CBT-Bench",
+      "date": "2026",
+      "status": "Benchmark evaluation",
+      "bullets": [
+        "Designed a fixed zero-shot evaluation of five Chinese LLM services on 442 structured examples, with checkpointing and retry logic. Reported exact match, partial overlap, and sample-average F1; claims are limited to the benchmark."
+      ]
+    }
+  ],
+  "engineering": [
+    {
+      "title": "CJE (cimo-labs): label-selection sensitivity",
+      "status": "Merged upstream · cimo-labs/cje#88",
+      "url": "https://github.com/cimo-labs/cje/pull/88",
+      "bullets": [
+        "Reproducible fixed-budget sensitivity notebook: six conditions, 600 result records and maintainer independent recomputation. Tests how label selection affects model comparisons; not a new estimator."
+      ]
+    },
+    {
+      "title": "UniRL (Tencent Hunyuan): reward loading lifecycle",
+      "status": "Merged upstream · Tencent-Hunyuan/UniRL#621",
+      "url": "https://github.com/Tencent-Hunyuan/UniRL/pull/621",
+      "bullets": [
+        "Validates the reward graph before materializing models, with idempotent loading and a 42-check CPU baseline/fix comparison through actual construction paths."
+      ]
+    },
+    {
+      "title": "Marin (marin-community): trace preference feasibility",
+      "status": "Merged upstream · marin-community/marin#10741",
+      "url": "https://github.com/marin-community/marin/pull/10741",
+      "bullets": [
+        "Added parser-tier screening and reproduction code for action spans and schemas, documenting the missing evidence needed for same-history preference pairs. No preference training was performed."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "title": "Programming",
+      "bullets": [
+        "Python; JavaScript/TypeScript; SQL/SQLite; Git/GitHub; pytest; CLI tooling; structured data pipelines."
+      ]
+    },
+    {
+      "title": "ML and statistical methods",
+      "bullets": [
+        "Supervised ML workflows; preference diagnostics; contextual bandits; statistical analysis; reproducible evaluation."
+      ]
+    },
+    {
+      "title": "Research methods",
+      "bullets": [
+        "Experimental design; psychometrics; inter-rater reliability; behavioral study design."
+      ]
+    }
+  ]
+}
