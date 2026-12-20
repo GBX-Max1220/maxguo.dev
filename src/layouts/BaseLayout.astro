@@ -26,7 +26,8 @@ const { title, description, ogImage, ogType, hideNav, lang = 'en', noindex = fal
 const defaultDesc = SITE.description;
 const absTitle = title === 'Home' ? 'Baixin Guo (Max) — Machine Learning & Feedback' : `${title} — Baixin Guo`;
 const absDesc = description || defaultDesc;
-const ogImageUrl = siteUrl(ogImage || '/og-default.svg');
+const ogImageUrl = siteUrl(ogImage || '/og/research-identity.png');
+const canonicalUrl = Astro.url.pathname === SITE.base || Astro.url.pathname === `${SITE.base}/` ? siteUrl() : Astro.url.href;
 ---
 
 <!DOCTYPE html>
@@ -42,16 +43,17 @@ const ogImageUrl = siteUrl(ogImage || '/og-default.svg');
     <meta property="og:title" content={absTitle} />
     <meta property="og:description" content={absDesc} />
     <meta property="og:type" content={ogType || 'website'} />
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:url" content={canonicalUrl} />
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={absTitle} />
     <meta name="twitter:description" content={absDesc} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Canonical -->
-    <link rel="canonical" href={Astro.url} />
+    <link rel="canonical" href={canonicalUrl} />
     {alternates.map(({ hreflang, path }) => <link rel="alternate" hreflang={hreflang} href={siteUrl(path)} />)}
 
     <!-- Schema.org Person -->
@@ -59,14 +61,15 @@ const ogImageUrl = siteUrl(ogImage || '/og-default.svg');
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Baixin Guo",
-      "alternateName": ["郭佰鑫", "Max"],
+      "alternateName": ["郭佰鑫", "Max", "Max Guo", "Baixin (Max) Guo"],
       "givenName": "Baixin",
       "familyName": "Guo",
       "email": "gbx1220max@gmail.com",
-      "url": SITE.url,
+      "url": siteUrl(),
       "sameAs": [
         "https://github.com/GBX-Max1220",
         "https://www.linkedin.com/in/baixin-guo-681113285/",
+        "https://orcid.org/0009-0008-3661-9530",
       ],
       "description": defaultDesc,
     })}></script>

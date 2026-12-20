@@ -2,7 +2,7 @@
   "name": "maxguo.dev",
   "type": "module",
   "version": "1.0.0",
-  "description": "Max Guo — Research on Human-AI Trust Calibration",
+  "description": "Baixin Guo — Machine learning and decision-making from imperfect feedback",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

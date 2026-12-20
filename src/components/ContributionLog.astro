@@ -34,7 +34,7 @@ const CASE_STUDIES = {
           const story = storyEvents(record, records);
           const storyPosition = story.findIndex(event => event.id === record.id);
           const related = [story[storyPosition - 1], story[storyPosition + 1]].filter(Boolean);
-          const isEstablished = ['merged', 'released', 'preprint', 'published', 'public', 'fixed_upstream'].includes(record.status);
+          const isEstablished = ['merged', 'released', 'published'].includes(record.event) || record.status === 'fixed_upstream';
           return <li>
             <article id={record.id} data-contribution-id={record.id} data-category={record.category} class="contribution-entry scroll-mt-20" data-maturity={isEstablished ? 'established' : 'developing'}>
               <p class="contribution-project">{record.project} <span aria-hidden="true">·</span> {EVENT_LABELS[record.event]} <span class="contribution-area">{CATEGORY_LABELS[record.category]}</span></p>

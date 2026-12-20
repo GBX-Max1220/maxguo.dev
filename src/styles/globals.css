@@ -28,15 +28,15 @@
     --color-brand-dim: #2543b3;
     --color-brand-subtle: #eef2ff;
     /* Signature — coral (graphics, small emphases, personal accent) */
-    --color-primary: #e36d5a;
-    --color-primary-dim: #c85a48;
+    --color-primary: #a8432c;
+    --color-primary-dim: #8e3622;
     --color-primary-subtle: #f5e6e2;
     /* Semantic — muted steel teal (used only where meaningful) */
     --color-secondary: #2e6f63;
     --color-secondary-dim: #235448;
     --color-secondary-subtle: #e2ede9;
     /* Historical — muted amber */
-    --color-gold: #a67c2e;
+    --color-gold: #805e23;
     --color-gold-subtle: #f2e8d4;
 
     /* Text & surfaces — warm editorial base */
@@ -47,12 +47,12 @@
     --color-page-warm: #f5efe4;
     --color-surface: #ffffff;
     --color-surface-hover: #f5f0e8;
-    --color-muted: #7c786f;
+    --color-muted: #5f5b53;
     --color-rule: #ddd6ca;
     --color-rule-light: #eae4d9;
     --color-text: #20262d;
     --color-text-dim: #5d5b55;
-    --color-text-muted: #7c786f;
+    --color-text-muted: #5f5b53;
     --color-text-on-ink: #c9d4de;
 
     /* ---- Shadows (warm-leaning neutral) ---- */

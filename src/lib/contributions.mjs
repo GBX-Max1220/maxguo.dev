@@ -32,10 +32,12 @@ export function formatDay(day) {
 }
 
 export function statusLabel(record) {
+  if (record.kind === 'pr' && record.status === 'open' && record.source?.draft === true) return 'Draft PR';
   return STATUSES[record.kind]?.[record.status] ?? record.status;
 }
 
 export function compactStatusLabel(record) {
+  if (record.kind === 'pr' && record.status === 'open' && record.source?.draft === true) return 'Draft';
   return COMPACT_STATUSES[record.kind]?.[record.status] ?? statusLabel(record);
 }
 

@@ -23,7 +23,7 @@
     "chicago": "Guo, Baixin. \"Preference Modeling Diagnostics: Known-User Adaptation with Identity Controls.\" Frozen research artifact, 2026.",
     "mla": "Guo, Baixin. Preference Modeling Diagnostics: Known-User Adaptation with Identity Controls. Frozen research artifact, 2026."
   },
-  "abstract": "A frozen CPU-only diagnostic study that tests whether individual preference signal improves predictions on held-out prompts. It uses prompt-disjoint evaluation and wrong-user / shuffled-identity controls to separate stable signal from leakage. Regularized known-user adaptation reduced equal-user negative log-likelihood by 0.879% across 94 eligible users, while the controls removed the advantage. It is a research artifact, not a peer-reviewed publication.",
+  "abstract": "Correct-user adaptation reduced equal-user NLL by 0.0118 nats per choice (95% user-bootstrap CI −0.0175 to −0.0062); 67/94 users improved. Wrong-user and shuffled-identity controls removed the advantage. Pooled NLL was 1.340, close to the uniform-reference ln 4 ≈ 1.386. This frozen CPU-only study uses prompt-disjoint evaluation and is not peer reviewed.",
   "featured": true,
   "projectId": "pmd"
 }

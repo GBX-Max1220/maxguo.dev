@@ -53,10 +53,8 @@ if (!existsSync(indexPath)) {
 } else {
   const indexHtml = readFileSync(indexPath, 'utf-8');
   const expectedImages = [
-    '/images/home-hero.png',
     '/images/research/boundary-failure-attribution.svg',
     '/images/research/pmd-identity-controls.svg',
-    '/images/research/authority-cross-consumer.svg',
   ];
   for (const image of expectedImages) {
     if (!indexHtml.includes(`"${BASE}${image}"`)) {

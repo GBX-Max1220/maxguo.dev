@@ -2202,8 +2202,9 @@
     "source": {
       "author": "GBX-Max1220",
       "createdAt": "2026-11-27T10:00:44Z",
-      "verifiedAt": "2026-12-06T12:00:00Z",
-      "apiUrl": "https://api.github.com/repos/IBM/vakra/pulls/76"
+      "verifiedAt": "2026-12-20T16:41:53.286Z",
+      "apiUrl": "https://api.github.com/repos/IBM/vakra/pulls/76",
+      "draft": true
     },
     "category": "evaluation-audits"
   },
@@ -2365,5 +2366,77 @@
       "apiUrl": "https://api.github.com/repos/jyyang26/Terminal-RSI/issues/2"
     },
     "category": "technical-review"
+  },
+  {
+    "id": "rllm-score-centering",
+    "occurredAt": "2026-12-13T14:29:03Z",
+    "project": "lnhuang123/rllm",
+    "kind": "pr",
+    "scope": "external",
+    "title": "test(verl): check score-centering tail residual estimator",
+    "contribution": "Added enumeration tests for the sampler-weighted tail diagnostic under unit advantage and no TIS, comparing against the actual score-centering logit gradient and checking valid-token weighting. 25 related CPU PyTorch tests passed; full project CI was not run.",
+    "whyItMatters": "Checks the estimator against a known gradient before treating it as a training diagnostic. The result does not establish distributed behavior or TIS support.",
+    "status": "merged",
+    "url": "https://github.com/lnhuang123/rllm/pull/1",
+    "selected": false,
+    "source": {
+      "author": "GBX-Max1220",
+      "createdAt": "2026-12-13T14:29:03Z",
+      "verifiedAt": "2026-12-20T16:41:53.286Z",
+      "apiUrl": "https://api.github.com/repos/lnhuang123/rllm/pulls/1",
+      "mergedAt": "2026-12-15T10:32:18Z"
+    },
+    "category": "open-source-engineering",
+    "projectContext": "Contributor fork of rLLM, a reinforcement-learning training framework.",
+    "event": "submitted",
+    "localDate": "2026-12-13"
+  },
+  {
+    "id": "rllm-score-centering-merged",
+    "occurredAt": "2026-12-15T10:32:18Z",
+    "project": "lnhuang123/rllm",
+    "kind": "pr",
+    "scope": "external",
+    "title": "test(verl): check score-centering tail residual estimator",
+    "contribution": "Merged into the contributor fork (not the upstream rLLM repository). Added enumeration tests for the sampler-weighted tail diagnostic under unit advantage and no TIS, comparing against the actual score-centering logit gradient and checking valid-token weighting. 25 related CPU PyTorch tests passed; full project CI was not run.",
+    "whyItMatters": "Checks the estimator against a known gradient before treating it as a training diagnostic. The result does not establish distributed behavior or TIS support.",
+    "status": "merged",
+    "url": "https://github.com/lnhuang123/rllm/pull/1",
+    "selected": false,
+    "source": {
+      "author": "GBX-Max1220",
+      "createdAt": "2026-12-13T14:29:03Z",
+      "verifiedAt": "2026-12-20T16:41:53.286Z",
+      "apiUrl": "https://api.github.com/repos/lnhuang123/rllm/pulls/1",
+      "mergedAt": "2026-12-15T10:32:18Z"
+    },
+    "category": "open-source-engineering",
+    "projectContext": "Contributor fork of rLLM, a reinforcement-learning training framework.",
+    "event": "merged",
+    "localDate": "2026-12-15",
+    "parentId": "rllm-score-centering"
+  },
+  {
+    "id": "omp-portability-pilot",
+    "occurredAt": "2026-12-08T21:54:07Z",
+    "project": "The-AI-Disclosures-Project/Open-Memory-Protocol",
+    "kind": "pr",
+    "scope": "external",
+    "title": "Add OMP portability pilot artifacts",
+    "contribution": "Submitted bounded portability scripts, fixtures and reports. The capability-gated harness recorded 14 checks passed, 0 failed and 18 not applicable; 6 fuzz checks passed. Independent adapter checks exposed revision-history and tombstone limitations.",
+    "whyItMatters": "Makes the distinction between successful fixture checks and broader interoperability claims explicit. Full OMP conformance is not established.",
+    "status": "open",
+    "url": "https://github.com/The-AI-Disclosures-Project/Open-Memory-Protocol/pull/88",
+    "selected": false,
+    "source": {
+      "author": "GBX-Max1220",
+      "createdAt": "2026-12-08T21:54:07Z",
+      "verifiedAt": "2026-12-20T16:41:53.286Z",
+      "apiUrl": "https://api.github.com/repos/The-AI-Disclosures-Project/Open-Memory-Protocol/pulls/88"
+    },
+    "category": "evaluation-audits",
+    "projectContext": "Open Memory Protocol specifies portable memory exchange between agent systems.",
+    "event": "submitted",
+    "localDate": "2026-12-09"
   }
 ]

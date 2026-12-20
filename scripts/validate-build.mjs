@@ -104,7 +104,7 @@ if (!foundDouble) {
 // 7. Check sitemap uses correct domain
 try {
   const sitemap = readFileSync(join(DIST, 'sitemap-index.xml'), 'utf-8');
-  if (sitemap.includes(expectedDomain) && !sitemap.includes('maxguo.dev')) {
+  if (sitemap.includes(expectedDomain + '/') && !sitemap.includes('/maxguo.dev/maxguo.dev/')) {
     results.push(['PASS', 'Sitemap uses correct domain']);
   } else {
     results.push(['WARN', 'Sitemap URL check inconclusive']);
